@@ -1,20 +1,215 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هنا فتح</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#222;font-family:Arial,Tahoma,sans-serif;line-height:1.8}header{background:#171717;color:white;text-align:center;padding:28px 15px;border-bottom:4px solid #d8b52b}h1{color:#d8b52b;margin:0;font-size:42px}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px;background:#242424}button{font:inherit;cursor:pointer;border:0;border-radius:7px;padding:9px 16px;background:#d8b52b;font-weight:bold}nav button{background:#383838;color:white}nav button.active{background:#d8b52b;color:#171717}main{max-width:1000px;margin:24px auto;padding:0 14px}.panel{background:white;border:1px solid #e4e0d4;border-radius:12px;padding:22px;margin-bottom:18px}h2{color:#6b5610;margin-top:0}.hidden{display:none!important}input,select,textarea{display:block;width:100%;padding:11px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;font:inherit}textarea{min-height:130px}.item{border-bottom:1px solid #eee;padding:12px 0}.muted{color:#777}.danger{background:#a52b2b;color:white}.notice{background:#f6f0d8;padding:10px;border-radius:7px}</style></head><body>
-<header><h1>هنا فتح</h1><p>الموسوعة والمنصة الإعلامية</p></header><nav><button class="active" onclick="showPage('home',this)">الرئيسية</button><button onclick="showPage('history',this)">تاريخ فتح</button><button onclick="showPage('media',this)">الإعلام والأخبار</button><button onclick="showPage('admin',this)">دخول الإدارة</button></nav>
-<main><section id="home" class="panel"><h2>مرحباً بكم في منصة هنا فتح</h2><p>منصة معرفية وإعلامية توثق تاريخ حركة التحرير الوطني الفلسطيني – فتح، ومحطاتها ورموزها وأخبارها.</p></section>
-<section id="history" class="panel hidden"><h2>تاريخ فتح</h2><div id="historyItems">يُضاف المحتوى التاريخي من لوحة الإدارة.</div></section>
-<section id="media" class="panel hidden"><h2>الإعلام والأخبار</h2><div id="publicItems">جارٍ التحميل...</div></section>
-<section id="admin" class="panel hidden"><h2>دخول الإدارة</h2><div id="loginArea"><label>اسم المستخدم</label><input id="username" value="hona_fatah"><label>كلمة المرور</label><input id="password" type="password"><button onclick="login()">دخول</button><p id="loginMsg" class="muted"></p></div>
-<div id="editor" class="hidden"><p class="notice">تم تسجيل الدخول.</p><label>نوع المحتوى</label><select id="type"><option>خبر</option><option>مقال</option><option>محطة تاريخية</option><option>وثيقة</option></select><label>العنوان</label><input id="title"><label>المحتوى</label><textarea id="body"></textarea><label>رابط صورة اختياري</label><input id="image_url"><label><input id="published" type="checkbox" checked style="display:inline;width:auto"> نشر للجمهور</label><button onclick="save()">حفظ</button><button onclick="logout()">خروج</button><p id="msg"></p><div id="adminItems"></div></div></section></main><footer style="text-align:center;padding:20px;color:#777">هنا فتح</footer>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هنا فتح</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#222;font-family:Arial,Tahoma,sans-serif;line-height:1.8}
+header{background:#171717;color:white;text-align:center;padding:28px 15px;border-bottom:4px solid #d8b52b}
+h1{color:#d8b52b;margin:0;font-size:42px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px;background:#242424}
+button{font:inherit;cursor:pointer;border:0;border-radius:7px;padding:9px 16px;background:#d8b52b;font-weight:bold}
+nav button{background:#383838;color:white}
+nav button.active{background:#d8b52b;color:#171717}
+main{max-width:1000px;margin:24px auto;padding:0 14px}
+.panel{background:white;border:1px solid #e4e0d4;border-radius:12px;padding:22px;margin-bottom:18px}
+h2{color:#6b5610;margin-top:0}
+.hidden{display:none!important}
+input,select,textarea{display:block;width:100%;padding:11px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;font:inherit}
+textarea{min-height:130px}
+.item{border-bottom:1px solid #eee;padding:12px 0}
+.muted{color:#777}
+.danger{background:#a52b2b;color:white}
+.notice{background:#f6f0d8;padding:10px;border-radius:7px}
+.content-image{display:block;max-width:100%;max-height:440px;margin:12px auto;border-radius:9px}
+audio{display:block;width:100%;margin:12px 0}
+</style>
+</head>
+<body>
+<header><h1>هنا فتح</h1><p>الموسوعة والمنصة الإعلامية</p></header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('history',this)">تاريخ فتح</button>
+<button onclick="showPage('media',this)">الإعلام والأخبار</button>
+<button onclick="showPage('songs',this)">أغاني الثورة</button>
+<button onclick="showPage('photos',this)">الصور</button>
+<button onclick="showPage('palestineInfo',this)">معلومات عن الثورة الفلسطينية</button>
+<button onclick="showPage('admin',this)">دخول الإدارة</button>
+</nav>
+
+<main>
+<section id="home" class="panel">
+<h2>مرحباً بكم في منصة هنا فتح</h2>
+<p>منصة معرفية وإعلامية توثق تاريخ حركة التحرير الوطني الفلسطيني – فتح، ومحطاتها ورموزها وأخبارها.</p>
+<p>مساحة للتاريخ والإعلام والأغاني والصور والأرشيف الفلسطيني.</p>
+</section>
+
+<section id="history" class="panel hidden">
+<h2>تاريخ فتح</h2>
+<div id="historyItems">جارٍ التحميل...</div>
+</section>
+
+<section id="media" class="panel hidden">
+<h2>الإعلام والأخبار</h2>
+<div id="publicItems">جارٍ التحميل...</div>
+</section>
+
+<section id="songs" class="panel hidden">
+<h2>أغاني الثورة</h2>
+<p class="muted">أرشيف الأغاني الثورية. يمكن للإدارة إضافة الأغنية ورابط ملفها الصوتي.</p>
+<div id="songItems">جارٍ التحميل...</div>
+</section>
+
+<section id="photos" class="panel hidden">
+<h2>معرض الصور</h2>
+<p class="muted">صور تاريخية ووثائقية من أرشيف الثورة الفلسطينية.</p>
+<div id="photoItems">جارٍ التحميل...</div>
+</section>
+
+<section id="palestineInfo" class="panel hidden">
+<h2>معلومات عن الثورة الفلسطينية</h2>
+<div id="infoItems">جارٍ التحميل...</div>
+</section>
+
+<section id="admin" class="panel hidden">
+<h2>دخول الإدارة</h2>
+<div id="loginArea">
+<label>اسم المستخدم</label><input id="username" value="hona_fatah">
+<label>كلمة المرور</label><input id="password" type="password">
+<button onclick="login()">دخول</button>
+<p id="loginMsg" class="muted"></p>
+</div>
+
+<div id="editor" class="hidden">
+<p class="notice">تم تسجيل الدخول.</p>
+<label>نوع المحتوى</label>
+<select id="type">
+<option>خبر</option>
+<option>مقال</option>
+<option>محطة تاريخية</option>
+<option>وثيقة</option>
+<option>أغنية ثورية</option>
+<option>صورة</option>
+<option>معلومات عن الثورة الفلسطينية</option>
+</select>
+<label>العنوان</label><input id="title">
+<label>المحتوى أو الوصف</label><textarea id="body"></textarea>
+<label>رابط الصورة أو الملف الصوتي (حسب نوع المحتوى)</label><input id="image_url" placeholder="ضع رابط الصورة أو الملف الصوتي هنا">
+<label><input id="published" type="checkbox" checked style="display:inline;width:auto"> نشر للجمهور</label>
+<button onclick="save()">حفظ</button>
+<button onclick="logout()">خروج</button>
+<p id="msg"></p>
+<div id="adminItems"></div>
+</div>
+</section>
+</main>
+
+<footer style="text-align:center;padding:20px;color:#777">هنا فتح</footer>
+
 <script>
-let token="";const $=x=>document.getElementById(x);
-function showPage(id,b){document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(id==="media"||id==="history")loadPublic();if(id==="admin"&&token)loadAdmin()}
-async function call(url,opt={}){let h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;let r=await fetch(url,{...opt,headers:h}),d=await r.json();if(!r.ok)throw Error(d.error||"حدث خطأ");return d}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function login(){try{let d=await call("/api/admin/login",{method:"POST",body:JSON.stringify({username:$("username").value,password:$("password").value})});token=d.token;$("loginArea").classList.add("hidden");$("editor").classList.remove("hidden");loadAdmin()}catch(e){$("loginMsg").textContent=e.message}}
-function logout(){token="";$("editor").classList.add("hidden");$("loginArea").classList.remove("hidden");$("password").value=""}
-async function save(){try{await call("/api/admin/content",{method:"POST",body:JSON.stringify({type:$("type").value,title:$("title").value,body:$("body").value,image_url:$("image_url").value,published:$("published").checked})});$("msg").textContent="تم الحفظ";$("title").value=$("body").value=$("image_url").value="";loadAdmin()}catch(e){$("msg").textContent=e.message}}
-async function loadPublic(){try{let a=await call("/api/content"),s=a.map(x=>`<article class="item"><small>${esc(x.type)}</small><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></article>`).join("")||"لا يوجد محتوى منشور حالياً";$("publicItems").innerHTML=s;$("historyItems").innerHTML=s}catch(e){$("publicItems").textContent=e.message}}
-async function loadAdmin(){try{let a=await call("/api/admin/content");$("adminItems").innerHTML=a.map(x=>`<div class="item">${esc(x.title)} — ${x.published?"منشور":"مسودة"} <button class="danger" onclick="del(${x.id})">حذف</button></div>`).join("")}catch(e){$("msg").textContent=e.message}}
-async function del(id){if(confirm("حذف المحتوى؟")){try{await call("/api/admin/content/"+id,{method:"DELETE"});loadAdmin()}catch(e){$("msg").textContent=e.message}}}
-</script></body></html>
+let token="";
+const $=x=>document.getElementById(x);
+
+function showPage(id,b){
+  document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  if(["media","history","songs","photos","palestineInfo"].includes(id)) loadPublic();
+  if(id==="admin"&&token) loadAdmin();
+}
+
+async function call(url,opt={}){
+  let h={"Content-Type":"application/json"};
+  if(token) h.Authorization="Bearer "+token;
+  let r=await fetch(url,{...opt,headers:h});
+  let d=await r.json();
+  if(!r.ok) throw Error(d.error||"حدث خطأ");
+  return d;
+}
+
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderItems(items,kind){
+  if(!items.length) return '<p class="muted">لا يوجد محتوى منشور حالياً.</p>';
+  return items.map(x=>{
+    const title=`<h3>${esc(x.title)}</h3>`;
+    const body=x.body?`<p>${esc(x.body).replace(/\n/g,"<br>")}</p>`:"";
+    if(kind==="photo"){
+      const media=x.image_url?`<img class="content-image" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy">`:'<p class="muted">لم يُضف رابط صورة.</p>';
+      return `<article class="item">${title}${media}${body}</article>`;
+    }
+    if(kind==="song"){
+      const player=x.image_url?`<audio controls preload="none" src="${esc(x.image_url)}">متصفحك لا يدعم تشغيل الصوت.</audio>`:'<p class="muted">لم يُضف رابط الملف الصوتي.</p>';
+      return `<article class="item"><small>أغنية ثورية</small>${title}${body}${player}</article>`;
+    }
+    return `<article class="item"><small>${esc(x.type)}</small>${title}${body}</article>`;
+  }).join("");
+}
+
+async function login(){
+  try{
+    let d=await call("/api/admin/login",{method:"POST",body:JSON.stringify({username:$("username").value,password:$("password").value})});
+    token=d.token;
+    $("loginArea").classList.add("hidden");
+    $("editor").classList.remove("hidden");
+    loadAdmin();
+  }catch(e){$("loginMsg").textContent=e.message}
+}
+
+function logout(){
+  token="";
+  $("editor").classList.add("hidden");
+  $("loginArea").classList.remove("hidden");
+  $("password").value="";
+}
+
+async function save(){
+  try{
+    await call("/api/admin/content",{method:"POST",body:JSON.stringify({
+      type:$("type").value,
+      title:$("title").value,
+      body:$("body").value,
+      image_url:$("image_url").value,
+      published:$("published").checked
+    })});
+    $("msg").textContent="تم الحفظ بنجاح";
+    $("title").value=$("body").value=$("image_url").value="";
+    loadAdmin();
+  }catch(e){$("msg").textContent=e.message}
+}
+
+async function loadPublic(){
+  try{
+    let a=await call("/api/content");
+    $("publicItems").innerHTML=renderItems(a.filter(x=>["خبر","مقال","وثيقة"].includes(x.type)),"text");
+    $("historyItems").innerHTML=renderItems(a.filter(x=>x.type==="محطة تاريخية"),"text");
+    $("songItems").innerHTML=renderItems(a.filter(x=>x.type==="أغنية ثورية"),"song");
+    $("photoItems").innerHTML=renderItems(a.filter(x=>x.type==="صورة"),"photo");
+    $("infoItems").innerHTML=renderItems(a.filter(x=>x.type==="معلومات عن الثورة الفلسطينية"),"text");
+  }catch(e){
+    ["publicItems","historyItems","songItems","photoItems","infoItems"].forEach(id=>$(id).textContent=e.message);
+  }
+}
+
+async function loadAdmin(){
+  try{
+    let a=await call("/api/admin/content");
+    $("adminItems").innerHTML=a.map(x=>`<div class="item">${esc(x.title)} — ${x.published?"منشور":"مسودة"} <button class="danger" onclick="del(${x.id})">حذف</button></div>`).join("");
+  }catch(e){$("msg").textContent=e.message}
+}
+
+async function del(id){
+  if(confirm("حذف المحتوى؟")){
+    try{await call("/api/admin/content/"+id,{method:"DELETE"});loadAdmin()}
+    catch(e){$("msg").textContent=e.message}
+  }
+}
+</script>
+</body>
+</html>
